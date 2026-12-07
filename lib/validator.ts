@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { formatNumberWithDecimal } from "./utils";
-import { PAYMENT_METHODS } from "./constants";
+import { PAYMENT_METHODS, PRODUCT_CATEGORIES } from "./constants";
 import { UTR_REGEX } from "./upi";
 
 const currency = z
@@ -13,7 +13,12 @@ const currency = z
 export const insertProductSchema = z.object({
   name: z.string().min(3, "Name must be at least 3 characters"),
   slug: z.string().min(3, "Slug must be at least 3 characters"),
-  category: z.string().min(3, "Category must be at least 3 characters"),
+  category: z
+    .string()
+    .refine(
+      (value) => PRODUCT_CATEGORIES.includes(value),
+      "Choose a category from the list"
+    ),
   brand: z.string().min(3, "Brand must be at least 3 characters"),
   description: z.string().min(3, "Description must be at least 3 characters"),
   stock: z.coerce.number(),

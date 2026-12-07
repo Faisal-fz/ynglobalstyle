@@ -16,7 +16,6 @@ import {
 import { formatCurrency } from "@/lib/utils";
 import { SERVER_URL } from "@/lib/constants";
 import { Order } from "@/types";
-import sampleData from "@/db/sample-data";
 
 require("dotenv").config();
 
@@ -29,12 +28,12 @@ PurchaseReceiptEmail.PreviewProps = {
     id: crypto.randomUUID(),
     userId: "123",
     user: {
-      name: "John Doe",
+      name: "Priya Sharma",
       email: "bS8Rn@example.com",
     },
     paymentMethod: "UPI",
     shippingAddress: {
-      fullName: "John Doe",
+      fullName: "Priya Sharma",
       streetAddress: "12 MG Road",
       city: "Bengaluru",
       postalCode: "560001",
@@ -45,15 +44,16 @@ PurchaseReceiptEmail.PreviewProps = {
     taxPrice: "10",
     shippingPrice: "10",
     itemsPrice: "80",
-    orderItems: sampleData.products.map((x) => ({
-      name: x.name,
-      orderId: "123",
-      productId: "123",
-      slug: x.slug,
-      qty: x.stock,
-      image: x.images[0],
-      price: x.price.toString(),
-    })),
+    orderItems: [
+      {
+        name: "Floral Print Cotton Anarkali Kurti",
+        productId: "123",
+        slug: "floral-print-cotton-anarkali-kurti",
+        qty: 1,
+        image: "/images/sample-products/kurti.svg",
+        price: "80",
+      },
+    ],
     isDelivered: true,
     deliveredAt: new Date(),
     isPaid: true,

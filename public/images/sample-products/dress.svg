@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#eef1fb"/>
+  <ellipse cx="400" cy="690" rx="240" ry="16" fill="#d8ddf0"/>
+  <!-- bodice with short flutter sleeves -->
+  <path d="M345 140 Q400 190 455 140 L520 160 L580 230 L530 262 L500 230 L490 330 L310 330 L300 230 L270 262 L220 230 L280 160 Z" fill="#5c6bc0"/>
+  <!-- tie waist -->
+  <rect x="300" y="320" width="200" height="26" rx="8" fill="#3949ab"/>
+  <path d="M400 345 L360 430 M400 345 L440 430" stroke="#3949ab" stroke-width="12" stroke-linecap="round"/>
+  <!-- A-line midi skirt -->
+  <path d="M305 346 L495 346 L600 660 L200 660 Z" fill="#7986cb"/>
+  <path d="M350 346 L300 660 M400 346 L400 660 M450 346 L500 660" stroke="#5c6bc0" stroke-width="4" opacity="0.6"/>
+  <text x="400" y="735" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#2c3570">Dresses</text>
+  <text x="400" y="770" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#9098bf">sample image · ynglobalstyle</text>
+</svg>

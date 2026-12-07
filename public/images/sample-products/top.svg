@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#fff6ea"/>
+  <ellipse cx="400" cy="640" rx="210" ry="16" fill="#efe1cc"/>
+  <!-- body -->
+  <path d="M340 200 Q400 250 460 200 L510 220 L530 590 L270 590 L290 220 Z" fill="#f4a261"/>
+  <!-- ruffle sleeves -->
+  <path d="M290 220 L200 300 Q215 320 195 340 Q225 350 215 375 Q250 375 255 400 L300 330 Z" fill="#e76f51"/>
+  <path d="M510 220 L600 300 Q585 320 605 340 Q575 350 585 375 Q550 375 545 400 L500 330 Z" fill="#e76f51"/>
+  <!-- neckline ruffle -->
+  <path d="M340 200 Q355 222 370 214 Q385 238 400 226 Q415 238 430 214 Q445 222 460 200" fill="none" stroke="#e76f51" stroke-width="8" stroke-linecap="round"/>
+  <path d="M272 570 L528 570" stroke="#e76f51" stroke-width="6" opacity="0.6"/>
+  <text x="400" y="705" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#8a4a2b">Tops &amp; Tunics</text>
+  <text x="400" y="740" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#bf9c80">sample image · ynglobalstyle</text>
+</svg>

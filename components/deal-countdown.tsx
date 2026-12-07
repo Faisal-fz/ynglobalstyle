@@ -80,7 +80,7 @@ const DealCountdown = () => {
         </div>
         <div className="flex justify-center">
           <Image
-            src="/images/promo.jpg"
+            src="/images/promo.svg"
             alt="promotion"
             width={300}
             height={200}
@@ -114,7 +114,7 @@ const DealCountdown = () => {
       </div>
       <div className="flex justify-center">
         <Image
-          src="/images/promo.jpg"
+          src="/images/promo.svg"
           alt="promotion"
           width={300}
           height={200}

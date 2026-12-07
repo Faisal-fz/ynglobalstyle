@@ -6,8 +6,28 @@
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "ynglobalstyle";
 export const APP_DESCRIPTION =
   process.env.NEXT_PUBLIC_APP_DESCRIPTION ||
-  "ynglobalstyle - shop the latest fashion online in India. Pay securely with UPI.";
+  "ynglobalstyle - women's fashion online in India: kurtis, sarees, dresses and more. Pay securely with UPI.";
 export const APP_LOGO = process.env.NEXT_PUBLIC_APP_LOGO || "/images/logo.svg";
+
+// ---------------------------------------------------------------------------
+// Product categories
+// The store sells women's clothing (adult sizes) only. Admins must pick one of
+// these when creating or editing a product. Add or rename entries here.
+// ---------------------------------------------------------------------------
+export const PRODUCT_CATEGORIES = [
+  "Kurtas & Kurtis",
+  "Kurta Sets & Suits",
+  "Sarees",
+  "Lehengas",
+  "Dresses",
+  "Tops & Tunics",
+  "Co-ord Sets",
+  "Jeans & Trousers",
+  "Skirts & Palazzos",
+  "Dupattas & Stoles",
+  "Nightwear & Loungewear",
+  "Winterwear",
+];
 
 // ---------------------------------------------------------------------------
 // Currency / locale

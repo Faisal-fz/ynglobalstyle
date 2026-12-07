@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <pattern id="buti" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M24 14 L30 24 L24 34 L18 24 Z" fill="#e6c25a"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#f6f0e6"/>
+  <ellipse cx="400" cy="640" rx="260" ry="20" fill="#e5dccb"/>
+  <!-- folded saree stack -->
+  <rect x="170" y="430" width="460" height="190" rx="18" fill="#6a1b4d"/>
+  <rect x="170" y="430" width="460" height="190" rx="18" fill="url(#buti)" opacity="0.8"/>
+  <rect x="170" y="580" width="460" height="40" fill="#c9a227"/>
+  <rect x="190" y="300" width="420" height="150" rx="18" fill="#7b1f5a"/>
+  <rect x="190" y="300" width="420" height="150" rx="18" fill="url(#buti)" opacity="0.8"/>
+  <rect x="190" y="414" width="420" height="36" fill="#c9a227"/>
+  <!-- pallu drape -->
+  <path d="M470 300 L610 300 L610 450 L520 560 Z" fill="#9c2a6e"/>
+  <path d="M470 300 L610 300 L610 450 L520 560 Z" fill="url(#buti)"/>
+  <path d="M520 560 L610 450" stroke="#c9a227" stroke-width="16"/>
+  <!-- blouse piece -->
+  <rect x="220" y="230" width="200" height="70" rx="12" fill="#c9a227"/>
+  <rect x="220" y="230" width="200" height="70" rx="12" fill="url(#buti)" opacity="0.5"/>
+  <text x="400" y="720" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#5a1a40">Sarees</text>
+  <text x="400" y="756" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#a58f80">sample image · ynglobalstyle</text>
+</svg>

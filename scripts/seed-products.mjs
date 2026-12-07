@@ -1,6 +1,6 @@
-// Adds dummy products (INR prices) so you can see the store working.
-// Safe: it only adds products. It never deletes or changes users or orders,
-// and running it twice does not create duplicates.
+// Adds dummy women's clothing products (INR prices) so you can see the store
+// working. Safe: it only adds products. It never deletes or changes users or
+// orders, and running it twice does not create duplicates.
 //
 //   Add:     npm run seed:products
 //   Remove:  npm run seed:products -- --remove
@@ -16,45 +16,47 @@ if (!process.env.DATABASE_URL) {
 // HTTPS driver (port 443): works even where port 5432 / IPv6 is blocked
 const sql = neon(process.env.DATABASE_URL);
 
+// The images in public/images/sample-products are simple illustrations
+// (placeholders), only for testing the store. Use real photos for real products.
 const img = (name) => `/images/sample-products/${name}`;
 
 const products = [
   {
-    name: "Classic Stretch Polo Shirt",
-    slug: "classic-stretch-polo-shirt",
-    category: "Men's Shirts",
+    name: "Floral Print Cotton Anarkali Kurti",
+    slug: "floral-print-cotton-anarkali-kurti",
+    category: "Kurtas & Kurtis",
     description:
-      "Breathable cotton-blend polo with a little stretch for all-day comfort. Perfect for office casuals or weekends.",
-    images: [img("p1-1.jpg"), img("p1-2.jpg")],
+      "Breathable cotton Anarkali kurti with an all-over floral print and flared hem. Easy to style for work or festive days.",
+    images: [img("kurti.svg")],
     price: 799,
     rating: 4.5,
     numReviews: 10,
     stock: 15,
     isFeatured: true,
-    banner: "/images/banner-1.jpg",
+    banner: "/images/banner-1.svg",
   },
   {
-    name: "Premium Long Sleeve Formal Shirt",
-    slug: "premium-long-sleeve-formal-shirt",
-    category: "Men's Shirts",
+    name: "Banarasi Silk Saree with Blouse Piece",
+    slug: "banarasi-silk-saree-with-blouse-piece",
+    category: "Sarees",
     description:
-      "Crisp, wrinkle-resistant formal shirt with a tailored fit. Ideal for meetings, weddings and festive occasions.",
-    images: [img("p2-1.jpg"), img("p2-2.jpg")],
-    price: 1299,
+      "Banarasi-style silk saree with a zari border and an unstitched blouse piece. Made for weddings and celebrations.",
+    images: [img("saree.svg")],
+    price: 2499,
     rating: 4.2,
     numReviews: 8,
     stock: 10,
     isFeatured: true,
-    banner: "/images/banner-2.jpg",
+    banner: "/images/banner-2.svg",
   },
   {
-    name: "Classic Fit Cotton Dress Shirt",
-    slug: "classic-fit-cotton-dress-shirt",
-    category: "Men's Shirts",
+    name: "Embroidered Kurta, Pant & Dupatta Set",
+    slug: "embroidered-kurta-pant-dupatta-set",
+    category: "Kurta Sets & Suits",
     description:
-      "Soft 100% cotton dress shirt in a classic fit. A timeless wardrobe essential.",
-    images: [img("p3-1.jpg"), img("p3-2.jpg")],
-    price: 1499,
+      "Three-piece set with a thread-embroidered kurta, straight pants and a soft chiffon dupatta.",
+    images: [img("kurta-set.svg")],
+    price: 1899,
     rating: 4.9,
     numReviews: 3,
     stock: 0, // shows how an out-of-stock product looks
@@ -62,13 +64,13 @@ const products = [
     banner: null,
   },
   {
-    name: "Slim Fit Stretch Shirt",
-    slug: "slim-fit-stretch-shirt",
-    category: "Men's Shirts",
+    name: "Rayon A-Line Midi Dress",
+    slug: "rayon-a-line-midi-dress",
+    category: "Dresses",
     description:
-      "Modern slim fit with flexible stretch fabric that moves with you.",
-    images: [img("p4-1.jpg"), img("p4-2.jpg")],
-    price: 649,
+      "Flowy rayon midi dress with an A-line silhouette and tie-up waist. Light and comfortable for summer.",
+    images: [img("dress.svg")],
+    price: 1099,
     rating: 3.6,
     numReviews: 5,
     stock: 20,
@@ -76,13 +78,13 @@ const products = [
     banner: null,
   },
   {
-    name: "Oxford Button-Down Shirt",
-    slug: "oxford-button-down-shirt",
-    category: "Men's Shirts",
+    name: "Georgette Ruffle Top",
+    slug: "georgette-ruffle-top",
+    category: "Tops & Tunics",
     description:
-      "Textured oxford fabric with a button-down collar. Smart enough for work, relaxed enough for the weekend.",
-    images: [img("p5-1.jpg"), img("p5-2.jpg")],
-    price: 1199,
+      "Lightweight georgette top with ruffle sleeves. Pairs well with jeans, trousers or skirts.",
+    images: [img("top.svg")],
+    price: 649,
     rating: 4.7,
     numReviews: 18,
     stock: 6,
@@ -90,13 +92,13 @@ const products = [
     banner: null,
   },
   {
-    name: "Pink Fleece Hoodie",
-    slug: "pink-fleece-hoodie",
-    category: "Men's Sweatshirts",
+    name: "Printed Cotton Co-ord Set",
+    slug: "printed-cotton-co-ord-set",
+    category: "Co-ord Sets",
     description:
-      "Soft brushed-fleece hoodie with a kangaroo pocket. Cosy for winter evenings.",
-    images: [img("p6-1.jpg"), img("p6-2.jpg")],
-    price: 1899,
+      "Matching printed shirt-style top and relaxed pants in soft cotton. Wear together or mix and match.",
+    images: [img("co-ord.svg")],
+    price: 1499,
     rating: 4.6,
     numReviews: 12,
     stock: 8,
@@ -104,13 +106,13 @@ const products = [
     banner: null,
   },
   {
-    name: "Straight Fit Denim Jeans",
-    slug: "straight-fit-denim-jeans",
-    category: "Men's Jeans",
+    name: "High-Rise Straight Fit Women's Jeans",
+    slug: "high-rise-straight-fit-womens-jeans",
+    category: "Jeans & Trousers",
     description:
-      "Durable mid-rise denim in a comfortable straight fit. Pairs with everything.",
-    images: [img("zaraJeans-1.jpg"), img("zaraJeans-2.jpg")],
-    price: 1599,
+      "Stretchable high-rise denim in a flattering straight fit. Pairs with kurtis and tops alike.",
+    images: [img("jeans.svg")],
+    price: 1299,
     rating: 4.3,
     numReviews: 9,
     stock: 12,
@@ -124,7 +126,7 @@ const products = [
     category: "Test",
     description:
       "Use this to test the UPI payment flow with a ₹1 payment. Remove before launch.",
-    images: [img("p4-1.jpg")],
+    images: [img("top.svg")],
     price: 1,
     rating: 0,
     numReviews: 0,
@@ -134,11 +136,24 @@ const products = [
   },
 ];
 
+// Men's dummy products added by an earlier version of this script.
+// Kept here so --remove also clears them out of the database.
+const oldSlugs = [
+  "classic-stretch-polo-shirt",
+  "premium-long-sleeve-formal-shirt",
+  "classic-fit-cotton-dress-shirt",
+  "slim-fit-stretch-shirt",
+  "oxford-button-down-shirt",
+  "pink-fleece-hoodie",
+  "straight-fit-denim-jeans",
+];
+
 const slugs = products.map((p) => p.slug);
 
 if (process.argv.includes("--remove")) {
   const removed = await sql`
-    DELETE FROM "Product" WHERE slug = ANY(${slugs}) RETURNING slug`;
+    DELETE FROM "Product" WHERE slug = ANY(${[...slugs, ...oldSlugs]})
+    RETURNING slug`;
   console.log(`Removed ${removed.length} dummy product(s).`);
   process.exit(0);
 }

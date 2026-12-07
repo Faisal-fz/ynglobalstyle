@@ -1,6 +1,6 @@
 # ynglobalstyle: Project Documentation
 
-An online clothing store for India, built with Next.js. Prices are in Indian Rupees (₹) and customers pay by UPI.
+An online **women's clothing** store for India (adult sizes only, 18+; no men's or kids' clothing), built with Next.js. Prices are in Indian Rupees (₹) and customers pay by UPI.
 
 - **Live site:** https://ynglobalstyle-3vec.vercel.app
 - **Code:** https://github.com/Faisal-fz/ynglobalstyle (branch `main`)
@@ -51,10 +51,10 @@ ynglobalsyle/                 ← this project (the store)
 │   ├── invoice/[id]/         printable invoice page
 │   └── api/                  login (NextAuth) and image uploads (UploadThing)
 ├── components/               shared UI (header, footer, product cards, ...)
-├── db/                       database client (prisma.ts) and old sample data
+├── db/                       database client (prisma.ts)
 ├── email/                    order receipt email
 ├── lib/
-│   ├── constants/index.ts    all store settings (name, logo, currency, shipping, UPI)
+│   ├── constants/index.ts    all store settings (name, logo, categories, currency, shipping, UPI)
 │   ├── actions/              server actions (orders, products, users, cart)
 │   ├── upi.ts                UPI link / QR helpers
 │   └── utils.ts              rupee formatting, dates, ...
@@ -116,6 +116,16 @@ ynglobalsyle/                 ← this project (the store)
 - Shipping address form no longer pre-fills "John Doe, USA"; country defaults to **India**.
 - "Postal Code" renamed to **PIN Code**.
 - Homepage feature boxes: "Pay with UPI (Google Pay, PhonePe, Paytm, BHIM)", free shipping above ₹999. Removed the "24/7 Support" and "Money Back Guarantee" claims.
+
+### Women's clothing only
+The store sells **women's clothing in adult sizes (18+) only**. To match:
+- **Fixed category list.** Admins pick a category from a dropdown instead of typing one, and the server rejects any other value. The list is `PRODUCT_CATEGORIES` in `lib/constants/index.ts`:
+  Kurtas & Kurtis · Kurta Sets & Suits · Sarees · Lehengas · Dresses · Tops & Tunics · Co-ord Sets · Jeans & Trousers · Skirts & Palazzos · Dupattas & Stoles · Nightwear & Loungewear · Winterwear.
+  To add or rename a category, edit that list. There are deliberately no men's, kids' or girls' categories.
+- The header menu and the search page's **Category** filter (previously "Department") list only categories that have products.
+- Site description (Google and link previews) now says women's fashion.
+- Dummy products are now women's items (see [section 8](#8-products-and-dummy-data)).
+- Removed the template's `db/seed.ts` and `db/sample-data.ts` (men's shirts from real brands; the seed also deleted all users).
 
 ### Security fixes
 The template allowed **anyone** to call admin actions directly. Server actions are public web endpoints, so hiding a button doesn't protect them. Now only admins can:
@@ -184,18 +194,19 @@ There's no payment gateway. Money goes **directly from the customer's UPI app to
 
 ## 8. Products and dummy data
 
-**Adding real products:** Admin → **Products** → **Create Product**. Fill in name, slug (click **Generate**), category, brand, price (₹), stock, images (4 MB max each), "Is Featured?" (shows in the homepage banner; needs a wide banner image) and description.
+**Adding real products:** Admin → **Products** → **Create Product**. Fill in name, slug (click **Generate**), category (choose from the women's list), brand, price (₹), stock, images (4 MB max each), "Is Featured?" (shows in the homepage banner; needs a wide banner image) and description.
 
 **Dummy products** (for testing):
 ```
-npm run seed:products               # add 7 sample products + 1 ₹1 test product
+npm run seed:products               # add 7 sample women's products + 1 ₹1 test product
 npm run seed:products -- --remove   # remove them all
 ```
-- Prices are in rupees and the brand is "ynglobalstyle" (no real brand names).
+- Kurti, saree, kurta set, dress, top, co-ord set and jeans. Prices are in rupees and the brand is "ynglobalstyle" (no real brand names).
+- Their pictures are simple drawn illustrations (`public/images/sample-products/*.svg`), one per product, for testing only. Use real photos for real products. Email apps such as Gmail don't show SVG images, so receipts for dummy products appear without a picture; uploaded photos display normally.
+- The two featured products use the homepage banners `public/images/banner-1.svg` (kurtis) and `banner-2.svg` (sarees), which are also illustrations.
 - Includes an out-of-stock product and a **₹1 test product** for testing UPI with a real payment.
 - The script only adds products. It never deletes users or orders, and running it twice doesn't create duplicates.
-
-> ⚠️ Don't use the template's original `db/seed.ts`: it **deletes all users** and adds test logins with the password `123456`.
+- `--remove` also removes the older men's dummy products added by an earlier version of the script.
 
 ## 9. Environment variables (.env)
 
@@ -225,6 +236,9 @@ After editing `.env`, **restart `npm run dev`**. On Vercel, **redeploy** after c
 
 - A **new** Neon project was created for this store; Modesta's database isn't used.
 - Tables were created from the migrations in `prisma/migrations` (User, Account, Session, VerificationToken, Product, Cart, Order, OrderItem, Review).
+- **Size columns:** `Product.sizes` (list of sizes; empty means free size) and `OrderItem.size` exist in the database (migration `20261207000000_add_sizes`). The app doesn't use them yet. An order item is identified by order + product + size.
+- **The database was wiped on 7 Dec 2026** by a Prisma command run against it by mistake (see section 14). All users, products and orders were lost, and the tables were recreated empty.
+- **Migration history is missing:** the `_prisma_migrations` table doesn't exist, so Prisma doesn't know the migrations are already applied. Before running any future migration, mark the existing ones as applied once (`npx prisma migrate resolve --applied <name>` for each folder in `prisma/migrations`). Otherwise `migrate deploy` will try to create tables that already exist.
 - The same database is used **locally and on the live site**, so test orders placed on `localhost` also appear live.
 - The database is in the US (`us-east-2`). A Singapore region (`ap-southeast-1`) would be faster for Indian customers. It's easiest to switch while the data is small.
 
@@ -283,6 +297,7 @@ Commits so far:
 | ₹1 test order cost ₹100 | ₹99 shipping below ₹999; store not restarted after changing `.env` | Restart after editing `.env` |
 | Vercel build: "Missing API key" (Resend) | Email client created as soon as the file loaded | Created only when sending; old deployments kept failing because **Redeploy** rebuilt the old commit |
 | Payment "not received" | `@pthdfc` pays into the linked **bank account**, not the Paytm wallet | Check the bank account |
+| Database wiped (all users, products, orders gone) | `prisma migrate diff` was given the real `DATABASE_URL` as `--shadow-database-url`; Prisma resets the shadow database | **Never** use `DATABASE_URL` as a shadow database or with `migrate reset` / `migrate dev`. Localhost and the live site share one database. For a scratch database, create a separate Neon branch. |
 
 ## 15. Commands cheat sheet
 
@@ -298,13 +313,18 @@ Commits so far:
 
 ## 16. Before launch checklist
 
+- [ ] Re-create your account and make it admin again (the database was wiped): sign up, then `npm run make-admin -- your-email`
 - [ ] Remove dummy and ₹1 test products: `npm run seed:products -- --remove`
+- [ ] Check the category list in `lib/constants/index.ts` matches what you'll sell
 - [ ] Add your real products with real photos
+- [x] `NEXT_PUBLIC_APP_DESCRIPTION` in local `.env` updated to the women's-fashion text
+- [ ] Same in Vercel → Settings → Environment Variables (or delete it to use the default), then redeploy
+- [x] Homepage promo image replaced (`public/images/promo.svg`, an illustration; swap in a real photo if you like)
 - [ ] Check `SHIPPING_PRICE` / `FREE_SHIPPING_THRESHOLD` in Vercel
 - [ ] Confirm `NEXT_PUBLIC_SERVER_URL` in Vercel is the live address, then redeploy
 - [ ] Place one real test order on the live site (QR code → pay → verify → invoice)
 - [ ] Replace the temporary "YG" logo with your real one (`public/images/logo.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/images/og.png`)
-- [ ] Replace `public/images/banner-1.jpg` and `banner-2.jpg`: they're the template's banners and advertise another company
+- [x] Template banners (which advertised another company) replaced with `banner-1.svg` / `banner-2.svg` illustrations; real banners should be wide (about 1920×680)
 - [ ] Optional: buy a domain, add it in Vercel → Domains, update `NEXT_PUBLIC_SERVER_URL`
 - [ ] Verify your domain in Resend and set `SENDER_EMAIL` so customers get receipts
 - [ ] Consider a merchant UPI ID instead of a personal one
@@ -322,3 +342,5 @@ Commits so far:
 8. **GST invoices** with GSTIN, HSN codes and tax breakdown, if GST-registered.
 9. **Separate test database**, so test orders don't mix with real ones.
 10. **Cash on Delivery**, if customers ask for it (popular in India; was removed on request).
+11. **Sizes (XS–XXL) and a size chart** on products, so customers pick a size when adding to cart (requires a database change).
+12. **"18+" confirmation at sign-up**, if you want customers to confirm their age.

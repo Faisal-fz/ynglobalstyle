@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#eef3f8"/>
+  <ellipse cx="400" cy="690" rx="220" ry="16" fill="#d6e0ea"/>
+  <!-- high-rise straight jeans -->
+  <path d="M290 130 L510 130 L540 670 L430 670 L400 330 L370 670 L260 670 Z" fill="#3d5a80"/>
+  <rect x="290" y="130" width="220" height="40" fill="#2f4766"/>
+  <rect x="388" y="138" width="24" height="24" rx="4" fill="#c9a227"/>
+  <!-- stitching -->
+  <path d="M290 172 L510 172" stroke="#e0b65a" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M400 172 L400 330" stroke="#e0b65a" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M310 200 Q340 250 380 230" fill="none" stroke="#e0b65a" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M490 200 Q460 250 420 230" fill="none" stroke="#e0b65a" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M264 650 L370 650 M430 650 L536 650" stroke="#e0b65a" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="400" y="740" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#2a3f5c">Jeans &amp; Trousers</text>
+  <text x="400" y="775" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#8ea0b5">sample image · ynglobalstyle</text>
+</svg>

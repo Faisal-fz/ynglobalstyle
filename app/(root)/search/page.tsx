@@ -124,7 +124,7 @@ const SearchPage = async (props: {
     <div className="grid md:grid-cols-5 md:gap-5">
       <div className="filter-links">
         {/* Category Links */}
-        <div className="text-xl mt-3 mb-2">Department</div>
+        <div className="text-xl mt-3 mb-2">Category</div>
         <div>
           <ul className="space-y-2">
             <li>

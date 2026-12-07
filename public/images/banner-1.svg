@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 680" width="1920" height="680">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1f2a44"/>
+      <stop offset="1" stop-color="#3b2a4d"/>
+    </linearGradient>
+    <pattern id="flowers" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="7" fill="#f3c4cf"/>
+      <circle cx="14" cy="14" r="2.5" fill="#c9a227"/>
+      <circle cx="42" cy="42" r="6" fill="#ffffff" opacity="0.85"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="680" fill="url(#bg)"/>
+  <circle cx="1450" cy="340" r="300" fill="#c9a227" opacity="0.12"/>
+  <circle cx="1750" cy="120" r="120" fill="#f3c4cf" opacity="0.10"/>
+  <text x="160" y="250" font-family="Arial, sans-serif" font-size="34" letter-spacing="6" fill="#c9a227">NEW ARRIVALS</text>
+  <text x="160" y="360" font-family="Georgia, serif" font-size="96" fill="#ffffff">Kurtis for every day</text>
+  <text x="160" y="440" font-family="Arial, sans-serif" font-size="36" fill="#d9d6e5">Cotton, rayon and festive styles · Pay with UPI</text>
+  <!-- kurti illustration -->
+  <g transform="translate(1180 70) scale(0.85)">
+    <path d="M330 140 Q400 200 470 140 L560 170 L650 360 L598 384 L540 270 L590 660 L210 660 L260 270 L202 384 L150 360 L240 170 Z" fill="#c2185b"/>
+    <path d="M330 140 Q400 200 470 140 L560 170 L650 360 L598 384 L540 270 L590 660 L210 660 L260 270 L202 384 L150 360 L240 170 Z" fill="url(#flowers)" opacity="0.9"/>
+    <path d="M330 140 Q400 200 470 140" fill="none" stroke="#c9a227" stroke-width="8"/>
+    <path d="M212 640 L588 640" stroke="#c9a227" stroke-width="14"/>
+  </g>
+</svg>

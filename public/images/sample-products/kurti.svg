@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <pattern id="flowers" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="7" fill="#f3c4cf"/>
+      <circle cx="14" cy="14" r="2.5" fill="#c9a227"/>
+      <circle cx="42" cy="42" r="6" fill="#ffffff" opacity="0.85"/>
+      <circle cx="42" cy="42" r="2" fill="#c9a227"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#fbeff2"/>
+  <ellipse cx="400" cy="690" rx="230" ry="18" fill="#e9d3d9"/>
+  <path d="M330 140 Q400 200 470 140 L560 170 L650 360 L598 384 L540 270 L590 660 L210 660 L260 270 L202 384 L150 360 L240 170 Z" fill="#c2185b"/>
+  <path d="M330 140 Q400 200 470 140 L560 170 L650 360 L598 384 L540 270 L590 660 L210 660 L260 270 L202 384 L150 360 L240 170 Z" fill="url(#flowers)" opacity="0.9"/>
+  <path d="M330 140 Q400 200 470 140" fill="none" stroke="#c9a227" stroke-width="8"/>
+  <path d="M212 640 L588 640" stroke="#c9a227" stroke-width="14"/>
+  <text x="400" y="740" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#7a2944">Kurtas &amp; Kurtis</text>
+  <text x="400" y="776" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#b08a96">sample image · ynglobalstyle</text>
+</svg>
