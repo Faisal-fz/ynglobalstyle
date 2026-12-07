@@ -13,6 +13,7 @@ export const authConfig = {
         /\/profile/,
         /\/user\/(.*)/,
         /\/order\/(.*)/,
+        /\/invoice\/(.*)/,
         /\/admin/,
       ];
 

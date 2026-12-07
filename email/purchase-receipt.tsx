@@ -1,5 +1,6 @@
 import {
   Body,
+  Button,
   Column,
   Container,
   Head,
@@ -13,6 +14,7 @@ import {
   Text,
 } from "@react-email/components";
 import { formatCurrency } from "@/lib/utils";
+import { SERVER_URL } from "@/lib/constants";
 import { Order } from "@/types";
 import sampleData from "@/db/sample-data";
 
@@ -140,6 +142,14 @@ export default function PurchaseReceiptEmail({ order }: { order: Order }) {
                   </Column>
                 </Row>
               ))}
+            </Section>
+            <Section className="text-center my-4">
+              <Button
+                href={`${SERVER_URL}/invoice/${order.id}`}
+                className="bg-black text-white rounded-md px-5 py-3 text-sm"
+              >
+                Download your invoice
+              </Button>
             </Section>
           </Container>
         </Body>

@@ -7,6 +7,7 @@ import { formatError } from "../utils";
 import { insertProductSchema, updateProductSchema } from "../validator";
 import z, { gte, lte } from "zod";
 import { Prisma } from "@prisma/client";
+import { assertAdmin } from "../auth-guard";
 
 export async function getLatestProducts() {
   const data = await prisma.product.findMany({
@@ -99,6 +100,7 @@ export async function getAllProducts({
 // Delete Product
 export async function deleteProduct(id: string) {
   try {
+    await assertAdmin();
     const productExists = await prisma.product.findFirst({
       where: { id },
     });
@@ -119,8 +121,9 @@ export async function deleteProduct(id: string) {
 }
 // create product
 export async function createProduct(data: z.infer<typeof insertProductSchema>) {
-  const product = insertProductSchema.parse(data);
   try {
+    await assertAdmin();
+    const product = insertProductSchema.parse(data);
     await prisma.product.create({ data: product });
     revalidatePath("/admin/products");
     return { success: true, message: "Product created successfully" };
@@ -131,6 +134,7 @@ export async function createProduct(data: z.infer<typeof insertProductSchema>) {
 //update product
 export async function updateProduct(data: z.infer<typeof updateProductSchema>) {
   try {
+    await assertAdmin();
     const product = updateProductSchema.parse(data);
     const existProduct = await prisma.product.findFirst({
       where: { id: product.id },

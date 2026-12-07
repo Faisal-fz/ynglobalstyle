@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table";
 import { getOrderSummary } from "@/lib/actions/order.actions";
 import { formatCurrency, formatDateTime, formatNumber } from "@/lib/utils";
-import { BadgeDollarSign, Barcode, CreditCard, Users } from "lucide-react";
+import { IndianRupee, Barcode, CreditCard, Users } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import Charts from "./charts";
@@ -34,11 +34,14 @@ const AdminDashboardPage = async () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
-            <BadgeDollarSign />
+            <IndianRupee />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {formatCurrency(summary.totalSales._sum.totalPrice!.toString())}
+              {/* totalPrice is null when there are no orders yet */}
+              {formatCurrency(
+                summary.totalSales._sum.totalPrice?.toString() ?? 0
+              )}
             </div>
           </CardContent>
         </Card>

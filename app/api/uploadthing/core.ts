@@ -9,7 +9,9 @@ export const ourFileRouter = {
     .middleware(async () => {
       const session = await auth();
 
-      if (!session) throw new UploadThingError("Unauthorized");
+      // Only admins upload product images
+      if (session?.user?.role !== "admin")
+        throw new UploadThingError("Unauthorized");
 
       return { userId: session?.user.id };
     })

@@ -18,6 +18,7 @@ import { toast } from "sonner";
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import UpiPayment from "./upi-payment";
+import { Download } from "lucide-react";
 const OrderDetailsTable = ({
   order,
   upi,
@@ -215,6 +216,14 @@ const OrderDetailsTable = ({
                 </p>
               ))}
             {isAdmin && isPaid && !isDelivered && <MarkAsDeliveredButton />}
+            {/* Invoice is available once the payment is verified */}
+            {isPaid && (
+              <Button asChild variant="outline" className="w-full">
+                <Link href={`/invoice/${id}`} target="_blank">
+                  <Download className="w-4 h-4" /> Download Invoice
+                </Link>
+              </Button>
+            )}
           </CardContent>
         </Card>
       </div>

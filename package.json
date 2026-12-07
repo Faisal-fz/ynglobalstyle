@@ -10,6 +10,8 @@
     "lint": "eslint",
     "test": "jest",
     "test:watch": "jest --watch",
+    "make-admin": "node scripts/make-admin.mjs",
+    "seed:products": "node scripts/seed-products.mjs",
     "email": "copyfiles .env ./node_modules/react-email && email dev --dir email --port 3001"
   },
   "dependencies": {

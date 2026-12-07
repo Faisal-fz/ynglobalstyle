@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
         hostname: "utfs.io",
         port: "",
       },
+      {
+        // UploadThing v7 serves files from <APP_ID>.ufs.sh
+        protocol: "https",
+        hostname: "*.ufs.sh",
+        port: "",
+      },
     ],
   },
   /* config options here */

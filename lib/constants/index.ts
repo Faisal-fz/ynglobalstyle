@@ -19,18 +19,35 @@ export const LOCALE = "en-IN";
 // ---------------------------------------------------------------------------
 // Pricing rules (all amounts in rupees)
 // ---------------------------------------------------------------------------
-export const FREE_SHIPPING_THRESHOLD =
-  Number(process.env.FREE_SHIPPING_THRESHOLD) || 999;
-export const SHIPPING_PRICE = Number(process.env.SHIPPING_PRICE) || 99;
+// Reads a number from env; falls back only when unset or invalid (0 is allowed)
+const envNumber = (value: string | undefined, fallback: number) => {
+  if (value === undefined || value.trim() === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+};
+export const FREE_SHIPPING_THRESHOLD = envNumber(
+  process.env.FREE_SHIPPING_THRESHOLD,
+  999
+);
+export const SHIPPING_PRICE = envNumber(process.env.SHIPPING_PRICE, 99);
 // Indian retail prices are normally shown GST-inclusive, so no tax is added on
 // top by default. Set TAX_RATE (e.g. 0.05 for 5%) if you want it added at checkout.
-export const TAX_RATE = Number(process.env.TAX_RATE) || 0;
+export const TAX_RATE = envNumber(process.env.TAX_RATE, 0);
 
 // ---------------------------------------------------------------------------
 // UPI payment details (set these in your .env)
 // ---------------------------------------------------------------------------
 export const UPI_ID = process.env.UPI_ID || "";
 export const UPI_PAYEE_NAME = process.env.UPI_PAYEE_NAME || APP_NAME;
+
+// ---------------------------------------------------------------------------
+// Seller details printed on invoices (all optional)
+// If STORE_GSTIN is set, the invoice is titled "Tax Invoice".
+// ---------------------------------------------------------------------------
+export const STORE_ADDRESS = process.env.STORE_ADDRESS || "";
+export const STORE_PHONE = process.env.STORE_PHONE || "";
+export const STORE_EMAIL = process.env.STORE_EMAIL || "";
+export const STORE_GSTIN = process.env.STORE_GSTIN || "";
 export const SERVER_URL =
   process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000";
 export const LATEST_PRODUCTS_LIMIT =

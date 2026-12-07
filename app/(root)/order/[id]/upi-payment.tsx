@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
-import { Loader, Smartphone } from "lucide-react";
+import { CheckCircle2, Loader, Smartphone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,13 +41,17 @@ const UpiPayment = ({
   // Customer has already submitted a UTR: waiting for the store to verify it
   if (submittedUtr) {
     return (
-      <div className="space-y-2 rounded-md border p-3 text-sm">
-        <p className="font-semibold">Payment submitted</p>
-        <p className="text-muted-foreground">
-          UTR / Reference No: <span className="font-mono">{submittedUtr}</span>
+      <div className="space-y-2 rounded-md border border-green-600/40 bg-green-50 p-3 text-sm dark:bg-green-950/30">
+        <p className="flex items-center gap-2 font-semibold text-green-700 dark:text-green-400">
+          <CheckCircle2 className="w-4 h-4" /> Payment details received
         </p>
         <p className="text-muted-foreground">
-          We are verifying your payment. Your order will be confirmed shortly.
+          UPI Ref No: <span className="font-mono">{submittedUtr}</span>
+        </p>
+        <p className="text-muted-foreground">
+          We are verifying your payment. Once confirmed, your order will be
+          marked as paid, you&apos;ll get a receipt by email, and you can
+          download your invoice from this page.
         </p>
       </div>
     );
@@ -65,14 +69,16 @@ const UpiPayment = ({
         toast.error(res.message);
         return;
       }
-      toast.success(res.message);
+      toast.success(res.message, { duration: 6000 });
     });
   };
 
   return (
     <div className="space-y-4 rounded-md border p-3">
       <div className="text-center space-y-1">
-        <p className="font-semibold">Pay {formatCurrency(amount)} via UPI</p>
+        <p className="font-semibold">
+          Step 1: Pay {formatCurrency(amount)} via UPI
+        </p>
         <p className="text-xs text-muted-foreground">
           Scan with Google Pay, PhonePe, Paytm, BHIM or any UPI app
         </p>
@@ -96,7 +102,16 @@ const UpiPayment = ({
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-2">
-        <Label htmlFor="utr">After paying, enter the UTR / UPI Ref No.</Label>
+        <Label htmlFor="utr">
+          Step 2: After paying, enter the 12-digit UPI Ref No.
+        </Label>
+        <p className="text-xs text-muted-foreground">
+          This lets us match your payment to your order. Find it in your UPI
+          app&apos;s payment details:{" "}
+          <strong>Google Pay</strong> &ldquo;UPI transaction ID&rdquo;,{" "}
+          <strong>PhonePe</strong> &ldquo;UTR&rdquo;,{" "}
+          <strong>Paytm</strong> &ldquo;UPI Ref No&rdquo;.
+        </p>
         <Input
           id="utr"
           inputMode="numeric"
