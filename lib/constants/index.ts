@@ -48,8 +48,10 @@ export const STORE_ADDRESS = process.env.STORE_ADDRESS || "";
 export const STORE_PHONE = process.env.STORE_PHONE || "";
 export const STORE_EMAIL = process.env.STORE_EMAIL || "";
 export const STORE_GSTIN = process.env.STORE_GSTIN || "";
-export const SERVER_URL =
-  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000";
+// Trailing slashes are removed so links like `${SERVER_URL}/invoice/x` are clean
+export const SERVER_URL = (
+  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"
+).replace(/\/+$/, "");
 export const LATEST_PRODUCTS_LIMIT =
   Number(process.env.LATEST_PRODUCTS_LIMIT) || 4;
 export const signInDefaultValues = {

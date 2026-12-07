@@ -114,7 +114,7 @@ export default function PurchaseReceiptEmail({ order }: { order: Order }) {
                       className="rounded"
                       src={
                         item.image.startsWith("/")
-                          ? `${process.env.NEXT_PUBLIC_SERVER_URL}${item.image}`
+                          ? `${SERVER_URL}${item.image}`
                           : item.image
                       }
                     />
