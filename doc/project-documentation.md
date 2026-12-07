@@ -89,7 +89,12 @@ ynglobalsyle/                 ← this project (the store)
 - All 6 places that showed the logo now read one setting, `APP_LOGO`.
 - Removed the link to the template author's preview image; the store uses its own `public/images/og.png`.
 
-**To change the logo:** replace `public/images/logo.svg` with your new logo (same file name), or set `NEXT_PUBLIC_APP_LOGO` to a new path/URL. Also replace `app/favicon.ico` (the small browser-tab icon).
+**Current logo (temporary):** a "YG" badge (white Y, gold G on dark navy), drawn as shapes in `public/images/logo.svg`. From it we generated:
+- `app/favicon.ico`: browser-tab icon (16, 32 and 48 px)
+- `app/apple-icon.png`: iPhone home-screen icon (180 px)
+- `public/images/og.png`: link-preview image for WhatsApp and social media (1200×630). It replaced the template's Modesta screenshot.
+
+**To change the logo:** replace `public/images/logo.svg` with your new logo (same file name), or set `NEXT_PUBLIC_APP_LOGO` to a new path/URL. Also replace `app/favicon.ico`, `app/apple-icon.png` and `public/images/og.png` so all the icons match.
 
 ### Currency: Dollars → Rupees
 - All prices show as ₹ with Indian number grouping, e.g. **₹1,25,000.00** (locale `en-IN`).
@@ -298,7 +303,8 @@ Commits so far:
 - [ ] Check `SHIPPING_PRICE` / `FREE_SHIPPING_THRESHOLD` in Vercel
 - [ ] Confirm `NEXT_PUBLIC_SERVER_URL` in Vercel is the live address, then redeploy
 - [ ] Place one real test order on the live site (QR code → pay → verify → invoice)
-- [ ] Replace `public/images/logo.svg`, `app/favicon.ico` and `public/images/og.png` with your branding
+- [ ] Replace the temporary "YG" logo with your real one (`public/images/logo.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/images/og.png`)
+- [ ] Replace `public/images/banner-1.jpg` and `banner-2.jpg`: they're the template's banners and advertise another company
 - [ ] Optional: buy a domain, add it in Vercel → Domains, update `NEXT_PUBLIC_SERVER_URL`
 - [ ] Verify your domain in Resend and set `SENDER_EMAIL` so customers get receipts
 - [ ] Consider a merchant UPI ID instead of a personal one
