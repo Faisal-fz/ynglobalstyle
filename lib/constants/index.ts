@@ -35,6 +35,9 @@ export const PRODUCT_CATEGORIES = [
 export const CURRENCY = "INR";
 export const CURRENCY_SYMBOL = "₹";
 export const LOCALE = "en-IN";
+// All dates and times are shown in Indian time, whatever time zone the
+// server (Vercel runs on UTC) or the visitor's device is in.
+export const TIME_ZONE = "Asia/Kolkata";
 
 // ---------------------------------------------------------------------------
 // Pricing rules (all amounts in rupees)

@@ -14,7 +14,7 @@ import {
   Text,
 } from "@react-email/components";
 import { formatCurrency } from "@/lib/utils";
-import { SERVER_URL } from "@/lib/constants";
+import { LOCALE, SERVER_URL, TIME_ZONE } from "@/lib/constants";
 import { Order } from "@/types";
 
 require("dotenv").config();
@@ -67,7 +67,10 @@ PurchaseReceiptEmail.PreviewProps = {
   },
 } satisfies OrderInformationProps;
 
-const dateFormatter = new Intl.DateTimeFormat("en", { dateStyle: "medium" });
+const dateFormatter = new Intl.DateTimeFormat(LOCALE, {
+  dateStyle: "medium",
+  timeZone: TIME_ZONE,
+});
 
 export default function PurchaseReceiptEmail({ order }: { order: Order }) {
   return (
